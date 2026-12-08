@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bdro50cblkiv1"]
+
+[ext_resource type="PackedScene" uid="uid://586nbhc64wt7" path="res://Assets/Forest Assets/Stylized_Nature_Wilderness_Pack.glb" id="1_jnx75"]
+
+[node name="Node3D" type="Node3D" unique_id=1756244767]
+
+[node name="Stylized_Nature_Wilderness_Pack" parent="." unique_id=1298574563 instance=ExtResource("1_jnx75")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4681989, 0, 2.380953)
+
+[node name="SM_Planks_Pile_01" parent="Stylized_Nature_Wilderness_Pack" index="137" unique_id=112144925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.916876, -0.02240983, -7.1171436)
+
+[editable path="Stylized_Nature_Wilderness_Pack"]

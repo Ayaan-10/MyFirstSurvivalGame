@@ -77,6 +77,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			disable_freefly()
 
 func _physics_process(delta: float) -> void:
+	attack()
 	# If freeflying, handle freefly and nothing else
 	if can_freefly and freeflying:
 		var input_dir := Input.get_vector(input_left, input_right, input_forward, input_back)
@@ -176,3 +177,39 @@ func check_input_mappings():
 	if can_freefly and not InputMap.has_action(input_freefly):
 		push_error("Freefly disabled. No InputAction found for input_freefly: " + input_freefly)
 		can_freefly = false
+
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var tree: CollisionShape3D = $"../Tree1/Tree/StaticBody3D/CollisionShape3D"
+@onready var Treeroot: StaticBody3D = $"../Tree1/Tree/StaticBody3D"
+
+var is_swinging: bool = false
+var target_tree: bool = false
+
+
+	
+
+
+
+		
+func attack() -> void:
+	if Input.is_action_just_pressed("attack") and not is_swinging:
+		animation_player.play("AxeSwing")
+		is_swinging = true
+		if Treeroot and target_tree:
+			Treeroot.take_damage(1)
+			print("Dmg 1")
+		await animation_player.animation_finished
+		is_swinging = false
+
+
+
+
+func _on_area_3d_body_entered(body: Node3D) -> void:
+	if body == Treeroot:
+		target_tree = true
+		print("in")
+
+func _on_area_3d_body_exited(body: Node3D) -> void:
+	if body == Treeroot:
+		target_tree = false
+		print("out")

@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bs72ogkvdd7d6"]
 
 [ext_resource type="Script" uid="uid://c1nkb217t4usv" path="res://addons/proto_controller/proto_controller.gd" id="1_ucva2"]
+[ext_resource type="Script" uid="uid://ddpg2sbrcxd0w" path="res://addons/proto_controller/axe_point.gd" id="2_5hfox"]
+[ext_resource type="PackedScene" uid="uid://sql1451rypov" path="res://Assets/Axe/SM_Tool_Axe_Crude_01.glb" id="2_wr06p"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iof21"]
 albedo_color = Color(0.91806, 0.575202, 0.222449, 1)
@@ -12,6 +14,68 @@ height = 1.8
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iof21"]
 radius = 0.4
 height = 1.8
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nolv0"]
+
+[sub_resource type="Animation" id="Animation_wr06p"]
+resource_name = "AxeSwing"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.021418257, -2.515148e-08, 5.386597e-10), Vector3(-0.7330383, 0, 0), Vector3(-0.021418257, -2.515148e-08, 5.386597e-10)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = false
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.061909176, -0.044750497, -0.05937483)]
+}
+
+[sub_resource type="Animation" id="Animation_5hfox"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.021418257, -2.515148e-08, 5.386597e-10)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.061909176, -0.044750497, -0.05937483)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6dqce"]
+_data = {
+&"AxeSwing": SubResource("Animation_wr06p"),
+&"RESET": SubResource("Animation_5hfox")
+}
 
 [node name="ProtoController" type="CharacterBody3D" unique_id=894751350]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
@@ -31,3 +95,28 @@ shape = SubResource("CapsuleShape3D_iof21")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=54404775]
+
+[node name="AxePoint" type="Node3D" parent="Head/Camera3D" unique_id=1268088046]
+transform = Transform3D(0.06, 0, -1.5087427e-09, 3.2312167e-11, 0.059986237, 0.0012849971, 1.5083965e-09, -0.0012849971, 0.059986237, 0.061909176, -0.044750497, -0.05937483)
+script = ExtResource("2_5hfox")
+
+[node name="Area3D" type="Area3D" parent="Head/Camera3D/AxePoint" unique_id=1931774716]
+transform = Transform3D(11.037092, -1.15463195e-14, 1.364242e-12, 7.5495166e-15, 10.481238, -2.3841858e-07, -3.6948222e-13, 8.940697e-08, 36.985073, -1.3113022e-06, 0.7313974, -34.143085)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Head/Camera3D/AxePoint/Area3D" unique_id=1552284256]
+transform = Transform3D(0.92443836, 2.220446e-16, -3.5527137e-14, 0, 0.9244382, 0, 8.881784e-15, 8.381903e-09, 0.92443806, 2.2351742e-08, -0.019644052, 0.25987643)
+shape = SubResource("BoxShape3D_nolv0")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="SM_Tool_Axe_Crude_012" parent="Head/Camera3D/AxePoint" unique_id=2013219233 instance=ExtResource("2_wr06p")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=813858693]
+root_node = NodePath("../Head/Camera3D/AxePoint")
+libraries/ = SubResource("AnimationLibrary_6dqce")
+
+[connection signal="area_shape_entered" from="Head/Camera3D/AxePoint/Area3D" to="." method="_on_area_3d_area_shape_entered"]
+[connection signal="area_shape_exited" from="Head/Camera3D/AxePoint/Area3D" to="." method="_on_area_3d_area_shape_exited"]
+[connection signal="body_entered" from="Head/Camera3D/AxePoint/Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Head/Camera3D/AxePoint/Area3D" to="." method="_on_area_3d_body_exited"]
+[connection signal="body_shape_entered" from="Head/Camera3D/AxePoint/Area3D" to="." method="_on_area_3d_body_shape_entered"]
+[connection signal="body_shape_exited" from="Head/Camera3D/AxePoint/Area3D" to="." method="_on_area_3d_body_shape_exited"]

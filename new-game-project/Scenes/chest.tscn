@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://3i0uued42vpq"]
 
-[ext_resource type="PackedScene" uid="uid://btg3hpgcle1r4" path="res://models/Chest/SM_Advanced_Chest_Base_01.glb" id="1_8uwsg"]
-[ext_resource type="PackedScene" uid="uid://byb615n5pmqs2" path="res://models/Chest/SM_Advanced_Chest_Top_01.glb" id="2_bp1or"]
+[ext_resource type="PackedScene" uid="uid://btg3hpgcle1r4" path="res://Assets/Chest/SM_Advanced_Chest_Base_01.glb" id="1_8uwsg"]
+[ext_resource type="PackedScene" uid="uid://byb615n5pmqs2" path="res://Assets/Chest/SM_Advanced_Chest_Top_01.glb" id="2_bp1or"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nolv0"]
 size = Vector3(1.0148926, 0.899292, 1.1450806)
